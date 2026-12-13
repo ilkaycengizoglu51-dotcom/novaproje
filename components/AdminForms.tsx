@@ -2,7 +2,8 @@
 import { useFormState } from 'react-dom';
 import { requestDocs, saveAutoreply, saveContract, savePartner, type CState, type DocState, type PartState, type SetState } from '@/app/actions/admin';
 import { Submit } from './client-bits';
-const DOC_PRESETS = ['Tapu kaydı', 'Kimlik kartı (ön ve arka yüz)', 'Çiftçi Kayıt Sistemi (ÇKS) belgesi', 'İşletme tescil belgesi', 'Vergi levhası', 'İmar durumu belgesi', 'Zemin etüdü raporu', 'Vekâletname', 'Hissedar muvafakatnamesi', 'Mevcut yapı fotoğrafları'];
+import { DOC_GROUPS } from '@/lib/format';
+const DEF = ['Kimlik kartı (ön ve arka yüz)', 'Tapu kaydı', 'Çiftçi Kayıt Sistemi (ÇKS) belgesi'];
 const CATS = ['İnşaat ve taahhüt', 'GES ve enerji depolama', 'Çelik konstrüksiyon', 'Sera ve topraksız tarım', 'Hayvancılık ekipmanları', 'Soğutma ve iklimlendirme', 'Sulama ve hidrolik', 'Zemin etüdü ve harita'];
 
 export function ContractEditor({ c }: { c: any }) {
@@ -26,7 +27,7 @@ export function DocRequestForm({ projects }: { projects: any[] }) {
       {projects.length ? <form className="af" action={action} noValidate>
         <div className="field"><label htmlFor="dr-p">Proje</label><select id="dr-p" name="project">{projects.map((p) => <option key={p.id} value={p.id}>{p.name} — {p.client_name}</option>)}</select></div>
         <div className="field"><label htmlFor="dr-d">Son tarih <span className="opt">(isteğe bağlı)</span></label><input id="dr-d" name="due" type="date" /></div>
-        <fieldset className="field wide presets"><legend>Standart belgeler</legend>{DOC_PRESETS.map((t, i) => <label key={t} className="chk"><input type="checkbox" name="pre" value={t} defaultChecked={i < 2} /> {t}</label>)}</fieldset>
+        {DOC_GROUPS.map((g) => <fieldset key={g.title} className="field wide presets"><legend>{g.title}</legend>{g.docs.map((t) => <label key={t} className="chk"><input type="checkbox" name="pre" value={t} defaultChecked={DEF.includes(t)} /> {t}</label>)}</fieldset>)}
         <div className="field wide"><label htmlFor="dr-c">Başka belge <span className="opt">(her satıra bir belge)</span></label><textarea id="dr-c" name="custom" rows={2} placeholder="Örn. Elektrik abonelik sözleşmesi" /></div>
         <div className="field wide"><label htmlFor="dr-n">Danışana not <span className="opt">(isteğe bağlı)</span></label><input id="dr-n" name="note" placeholder="Örn. Belgeler güncel tarihli olmalı." /></div>
         <label className="chk wide"><input type="checkbox" name="required" defaultChecked /> Zorunlu belge olarak işaretle</label>

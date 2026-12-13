@@ -24,7 +24,7 @@ export const PACKAGES: Pkg[] = [
     "key": "belgeler",
     "title": "Belgeler ve onaylar",
     "body": [
-     "Tapu, kimlik ve Çiftçi Kayıt Sistemi (ÇKS) belgesi çoğu başvurunun temelidir.",
+     "Tapu (kiralık arazide noter onaylı kira sözleşmesi), kimlik ve Çiftçi Kayıt Sistemi (ÇKS) belgesi çoğu başvurunun temelidir; hayvancılıkta TÜRKVET işletme tescil belgesi de zorunludur.",
      "İstenen belgeleri Belgelerim bölümünden yükleyin; iade edilirse nedenini aynı yerde görürsünüz.",
      "Sözleşme ve proje kararlarını panelden onaylamak süreci hızlandırır."
     ]
@@ -93,6 +93,7 @@ export const PACKAGES: Pkg[] = [
   ],
   "checklist": [
    "Hedef hayvan sayısını ve modeli (besi / süt) netleştirdim",
+   "ÇKS ve TÜRKVET işletme tescil kaydımı yaptırdım",
    "Yem tedarik planımı düşündüm",
    "Veteriner hekim desteğini planladım",
    "Gübre yönetimi çözümünü proje ekibiyle konuştum"
@@ -458,6 +459,7 @@ export const PACKAGES: Pkg[] = [
   ],
   "checklist": [
    "Hangi desteğe başvurabileceğimi öğrendim",
+   "Vergi ve SGK borcu yoktur yazılarımı aldım",
    "Öz katkı tutarımı planladım",
    "Sözleşme öncesi harcama yapmayacağımı biliyorum",
    "Belgelerimi panelden yükledim"

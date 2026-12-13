@@ -15,7 +15,16 @@ export const CST: Record<string, string> = { taslak: 'Taslak', gonderildi: 'İmz
 export const DST: Record<string, string> = { bekliyor: 'Yükleme bekleniyor', yuklendi: 'İnceleniyor', onaylandi: 'Onaylandı', reddedildi: 'Yeniden yükleyin' };
 export const TYPES = ['Hayvancılık tesisleri', 'Kanatlı tesisleri', 'Sera ve hidroponik', 'Safran ve kapalı ortam', 'Soğuk zincir ve paketleme', 'Hidrolik ve sulama', 'Mikro bitki yetiştiriciliği', 'TKDK / IPARD III dosyaları', 'Yatırım danışmanlığı', 'Diğer'];
 export const TOPICS = ['Genel', 'Proje süreci', 'Ödeme', 'Belgeler', 'Sözleşme'];
-export const DOC_PRESETS = ['Tapu kaydı', 'Kimlik kartı (ön ve arka yüz)', 'Çiftçi Kayıt Sistemi (ÇKS) belgesi', 'İşletme tescil belgesi', 'Vergi levhası', 'İmar durumu belgesi', 'Zemin etüdü raporu', 'Vekâletname', 'Hissedar muvafakatnamesi', 'Mevcut yapı fotoğrafları'];
+export const DOC_GROUPS: { title: string; docs: string[] }[] = [
+  { title: 'Kimlik ve yetki', docs: ['Kimlik kartı (ön ve arka yüz)', 'İkametgâh belgesi', 'Vekâletname', 'Ticaret sicil gazetesi ve imza sirküleri (şirketler için)'] },
+  { title: 'Arazi ve mülkiyet', docs: ['Tapu kaydı', 'Noter onaylı kira sözleşmesi (kiralık arazide)', 'Hissedar muvafakatnamesi', 'İmar durumu belgesi'] },
+  { title: 'Tarım ve hayvancılık kayıtları', docs: ['Çiftçi Kayıt Sistemi (ÇKS) belgesi', 'TÜRKVET işletme tescil belgesi', 'TÜRKVET hayvan varlığı (sürü) listesi', 'Hastalıktan ari işletme belgesi (varsa)'] },
+  { title: 'Vergi ve SGK', docs: ['Vergi levhası', 'Vergi borcu yoktur yazısı', 'SGK borcu yoktur yazısı', 'SGK hizmet dökümü'] },
+  { title: 'Yeterlilik', docs: ['Diploma veya mesleki yeterlilik / deneyim belgesi'] },
+  { title: 'Yapı, izin ve altyapı', docs: ['Yapı ruhsatı veya tarımsal yapı izni', 'ÇED kararı ("ÇED gerekli değildir" veya muafiyet yazısı)', 'Zemin etüdü raporu', 'Elektrik abonelik ve tüketim belgesi', 'Su kullanım belgesi (DSİ izni / kuyu belgesi)'] },
+  { title: 'Yatırım', docs: ['Proforma faturalar / satıcı teklifleri', 'Mevcut yapı fotoğrafları'] },
+];
+export const DOC_PRESETS = DOC_GROUPS.flatMap((g) => g.docs);
 export const PARTNER_CATS = ['İnşaat ve taahhüt', 'GES ve enerji depolama', 'Çelik konstrüksiyon', 'Sera ve topraksız tarım', 'Hayvancılık ekipmanları', 'Soğutma ve iklimlendirme', 'Sulama ve hidrolik', 'Zemin etüdü ve harita'];
 export const fsize = (n: number) => (n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
 export const greet = () => { const h = Number(new Date().toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: 'Europe/Istanbul' })); return h < 5 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 18 ? 'İyi günler' : 'İyi akşamlar'; };
