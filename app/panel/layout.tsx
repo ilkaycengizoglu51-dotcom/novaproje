@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { requireClient } from '@/lib/auth';
 import { clientCounts } from '@/lib/data';
 import Shell from '@/components/Shell';
+import ClientIncomingCall from '@/components/ClientIncomingCall';
 
 export const metadata: Metadata = { title: 'Danışan paneli' };
 export const dynamic = 'force-dynamic';
@@ -17,6 +18,6 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       { href: '/panel/sertifikalar', icon: 'star', label: 'Sertifikalarım' },
       { href: '/panel/odemeler', icon: 'pay', label: 'Ödemelerim' },
       { href: '/panel/hesap', icon: 'key', label: 'Hesabım' },
-    ]}>{children}</Shell>
+    ]}>{children}<ClientIncomingCall /></Shell>
   );
 }

@@ -4,6 +4,7 @@ import { adminCounts, allInstallments, summary } from '@/lib/data';
 import { dt, money, todayISO } from '@/lib/format';
 import { PayTable } from '@/components/ui';
 import { PageTitle } from '@/components/Shell';
+import CallRequests from '@/components/CallRequests';
 export default async function AdminHome() {
   const [cl, pr, inst, c, msgs, act] = await Promise.all([
     q(`SELECT count(*) FILTER (WHERE active)::int AS a, count(*)::int AS t FROM users WHERE role = 'client'`),
@@ -16,6 +17,7 @@ export default async function AdminHome() {
   return (
     <>
       <PageTitle title="Genel bakış" />
+      <CallRequests />
       <dl className="kpis">
         <div className={`kpi ${c.msgs ? 'new-k' : ''}`}><dt>Okunmamış mesaj</dt><dd>{c.msgs}</dd><small><Link href="/yonetim/mesajlar">Gelen kutusu</Link></small></div>
         <div className="kpi dark"><dt>Aktif danışan</dt><dd>{cl[0].a}</dd><small>Toplam {cl[0].t} hesap · {pr[0].a} süren proje</small></div>

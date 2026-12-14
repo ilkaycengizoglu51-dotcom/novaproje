@@ -1175,3 +1175,24 @@ details > summary.btn{display:inline-flex}
 .call-c.ok{width:64px;padding:0;background:#22a05a;border-color:#22a05a;animation:fwPulse 1.4s ease-in-out infinite}
 .call-h{margin:14px 0 0;font-size:12px;color:#8fa597}
 .call-box .btn-line{color:#fff;border:1px solid rgba(255,255,255,.35);background:transparent}
+/* arama talebi (danışan) */
+.call-box.cr{width:min(420px,100%);text-align:center}
+.cr-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
+.cr-slots button{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#e6ede8;font-weight:600;font-size:14px;cursor:pointer;padding:6px 10px}
+.cr-slots button.on{background:var(--lime);border-color:var(--lime);color:#0b1a13}
+.cr-note{display:grid;gap:6px;width:100%;text-align:left;margin-top:10px;font-size:13px;color:#b9c8bd;font-weight:600}
+.cr-note small{font-weight:400;color:#8fa597}
+.cr-note textarea{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-weight:400;font-size:15px;padding:10px 12px;resize:vertical}
+.cr-err{color:#ff9b8a;font-size:14px;margin:8px 0 0}
+/* arama talepleri (yönetim) */
+.creq{border:2px solid var(--lime)}
+.creq-n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;background:var(--lime);color:#0b1a13;font-size:13px;margin-left:6px;vertical-align:2px;padding:0 6px}
+.creq ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.creq li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#f6f8f2;border:1px solid var(--line-l)}
+.creq li.now{background:#eef6dc;border-color:#b8d27a}
+.creq-who b{display:block}.creq-who small{color:var(--mute-l)}.creq-who p{margin:4px 0 0;font-size:14px;color:var(--ink)}
+.creq-slot{font-size:13px;font-weight:700;color:#3d5f12;background:#e3efc8;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.creq li.now .creq-slot{background:var(--lime);color:#0b1a13;animation:fwPulse 1.8s ease-in-out infinite}
+.creq-act{display:flex;gap:8px;flex-wrap:wrap}
+.creq .hint{margin-top:12px}
+@media (max-width:760px){.creq li{grid-template-columns:minmax(0,1fr)}.creq-slot{justify-self:start}}

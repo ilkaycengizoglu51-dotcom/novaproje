@@ -11,7 +11,7 @@ import { mediaOfClient } from '@/lib/media';
 import { packagesFor, pctOf } from '@/lib/training';
 import { PkgCard } from '@/components/Training';
 import FirstWelcome from '@/components/FirstWelcome';
-import CallButton from '@/components/CallButton';
+import CallRequest from '@/components/CallRequest';
 import { one } from '@/lib/db';
 
 const stillKey = (p: any) => (!p ? 'agil400' : /sera|hidroponik/i.test(p.type + ' ' + p.name) ? 'nft' : /kanatl|tavuk|kümes/i.test(p.type + ' ' + p.name) ? 'kumes' : 'agil400');
@@ -39,7 +39,7 @@ export default async function Dashboard() {
           <h1 id="hello-name" className="hello-name">{u.name.split(' ')[0]}</h1>
           {p ? <dl className="hello-meta"><div><dt>Proje</dt><dd>{p.name}</dd></div><div><dt>Aşama</dt><dd><span className="pulse" aria-hidden="true" />{STATUS[p.status]}</dd></div>{next && <div><dt>Sıradaki adım</dt><dd>{next.title}{next.due_date && <small>{date(next.due_date)}</small>}</dd></div>}</dl>
             : <p className="hello-sub">Projeniz tanımlandığında burada görünecek.</p>}
-          <div className="hello-actions"><Link className="btn btn-lime btn-sm" href="/panel/mesajlar"><Icon n="chat" />Mesaj gönder</Link><CallButton />{p && <Link className="btn btn-line btn-sm" href={`/panel/proje/${p.id}`}>Projeyi aç</Link>}</div>
+          <div className="hello-actions"><Link className="btn btn-lime btn-sm" href="/panel/mesajlar"><Icon n="chat" />Mesaj gönder</Link><CallRequest />{p && <Link className="btn btn-line btn-sm" href={`/panel/proje/${p.id}`}>Projeyi aç</Link>}</div>
         </div>
         <Still k={stillKey(p)} className="hello-visual" alt={p ? `${p.name} — 3D görselleştirme` : ''}>
           <figcaption>3D görselleştirme</figcaption>

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { requireAdmin } from '@/lib/auth';
 import { adminCounts } from '@/lib/data';
 import Shell from '@/components/Shell';
-import IncomingCalls from '@/components/IncomingCalls';
 export const metadata: Metadata = { title: 'Yönetim' };
 export const dynamic = 'force-dynamic';
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -27,6 +26,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       { href: '/yonetim/referanslar', icon: 'star', label: 'Referanslar' },
       { href: '/yonetim/kayit', icon: 'list', label: 'İşlem kaydı' },
       { href: '/yonetim/hesap', icon: 'key', label: 'Hesabım' },
-    ]}>{children}<IncomingCalls /></Shell>
+    ]}>{children}</Shell>
   );
 }

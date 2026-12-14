@@ -15,19 +15,19 @@ async function load(id: string) {
 export async function GET(_: Request, { params }: { params: { id: string } }) {
   await sweepCalls();
   const { u, c } = await load(params.id); if (!u) return NextResponse.json({ error: 'Bulunamadı' }, { status: 404, headers: H });
-  return NextResponse.json({ status: c.status, answer: u.role === 'client' ? c.answer : undefined }, { headers: H });
+  return NextResponse.json({ status: c.status, answer: u.role === 'admin' ? c.answer : undefined }, { headers: H });
 }
 export async function POST(req: Request, { params }: { params: { id: string } }) {
   const { u, c } = await load(params.id); if (!u) return NextResponse.json({ error: 'Bulunamadı' }, { status: 404, headers: H });
   const b = await req.json().catch(() => ({})); const act = String(b?.act || '');
   if (act === 'answer') {
-    if (u.role !== 'admin') return NextResponse.json({ error: 'Yetkisiz' }, { status: 403, headers: H });
+    if (u.role !== 'client') return NextResponse.json({ error: 'Yetkisiz' }, { status: 403, headers: H });
     const sdp = String(b?.answer || ''); if (!sdp.startsWith('v=0') || sdp.length > 20000) return NextResponse.json({ error: 'Geçersiz' }, { status: 400, headers: H });
-    const r = await q(`UPDATE calls SET status = 'active', answer = $2, answered_by = $3, answered_at = now() WHERE id = $1 AND status = 'ringing' RETURNING id`, [c.id, sdp, u.id]);
+    const r = await q(`UPDATE calls SET status = 'active', answer = $2, answered_at = now() WHERE id = $1 AND status = 'ringing' RETURNING id`, [c.id, sdp]);
     return NextResponse.json({ ok: r.length > 0, status: r.length ? 'active' : c.status }, { headers: H });
   }
-  if (act === 'reject' && u.role === 'admin') return NextResponse.json({ status: await finishCall(c.id, 'rejected') }, { headers: H });
+  if (act === 'reject' && u.role === 'client') return NextResponse.json({ status: await finishCall(c.id, 'rejected') }, { headers: H });
   if (act === 'failed') return NextResponse.json({ status: await finishCall(c.id, 'failed') }, { headers: H });
-  if (act === 'end') return NextResponse.json({ status: await finishCall(c.id, 'ended') }, { headers: H });
+  if (act === 'end') return NextResponse.json({ status: await finishCall(c.id, 'ended', u.role === 'admin' ? u.id : undefined) }, { headers: H });
   return NextResponse.json({ error: 'Geçersiz işlem' }, { status: 400, headers: H });
 }
