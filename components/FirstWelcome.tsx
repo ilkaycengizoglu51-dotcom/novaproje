@@ -46,7 +46,7 @@ export default function FirstWelcome({ name, title, memberNo, since, project, st
             : <Link ref={btn} className="btn btn-lime" href="/panel/mesajlar" onClick={done}>Ekibimize merhaba deyin</Link>}
           <button type="button" className="btn btn-line" onClick={close}>Panelimi keşfedeyim</button>
         </div>
-        <p className="fw-sign">Bize güvendiğiniz için teşekkür ederiz.<br /><b>NOVAPROJE - CESMER DANIŞMANLIK ekibi</b></p>
+        <p className="fw-sign">Bize güvendiğiniz için teşekkür ederiz.<br /><b>NOVAPROJE - CASMER DANIŞMANLIK ekibi</b></p>
       </div>
     </div>
   );
