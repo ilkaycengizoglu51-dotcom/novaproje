@@ -10,6 +10,8 @@ import Gallery from '@/components/Gallery';
 import { mediaOfClient } from '@/lib/media';
 import { packagesFor, pctOf } from '@/lib/training';
 import { PkgCard } from '@/components/Training';
+import FirstWelcome from '@/components/FirstWelcome';
+import { one } from '@/lib/db';
 
 const stillKey = (p: any) => (!p ? 'agil400' : /sera|hidroponik/i.test(p.type + ' ' + p.name) ? 'nft' : /kanatl|tavuk|kümes/i.test(p.type + ' ' + p.name) ? 'kumes' : 'agil400');
 export default async function Dashboard() {
@@ -22,10 +24,14 @@ export default async function Dashboard() {
   const signed = (await q(`SELECT count(*)::int AS n FROM contracts WHERE client_id = $1 AND status IN ('imzalandi','tamamlandi')`, [u.id]))[0]?.n || 0;
   const [media, tprog] = await Promise.all([mediaOfClient(u.id, 6), q('SELECT item FROM training_progress WHERE user_id = $1', [u.id])]);
   const tdone = new Set(tprog.map((r) => r.item)), tpk = packagesFor(ps.map((x) => x.type)).filter((x) => pctOf(x, tdone) < 100).slice(0, 2);
+  const me = await one<any>('SELECT welcomed_at, salutation, created_at FROM users WHERE id = $1', [u.id]);
+  const STG: Record<string, number> = { planlama: 0, beklemede: 0, proje: 1, ruhsat: 2, insaat: 3, 'devreye-alma': 4, tamamlandi: 4 };
+  const welcome = me && !me.welcomed_at ? { name: u.name.split(' ')[0], title: me.salutation || '', memberNo: `NP-${new Date(me.created_at).getFullYear()}-${String(u.id).padStart(4, '0')}`, since: date(new Date(me.created_at).toISOString()), project: p?.name, stage: p ? STG[p.status] ?? 0 : 0, docs: c.docs || 0 } : null;
   const s = summary(inst), paidPct = s.total ? Math.round((s.paid / s.total) * 100) : 0, R = 46, C = 2 * Math.PI * R, v = p?.progress || 0;
   const Tile = ({ href, icon, label, big, sub, alert }: any) => <Link className={`tile ${alert ? 'alert' : ''}`} href={href}><span className="tile-ic"><Icon n={icon} /></span><span className="tile-l">{label}</span><b className="tile-n">{big}</b><small>{sub}</small><span className="tile-go" aria-hidden="true">›</span></Link>;
   return (
     <>
+      {welcome && <FirstWelcome {...welcome} />}
       <section className="hello" aria-labelledby="hello-name">
         <div className="hello-txt">
           <p className="hello-hi">{greet()}</p>

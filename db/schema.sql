@@ -202,3 +202,5 @@ CREATE INDEX IF NOT EXISTS work_packages_contractor ON work_packages(contractor_
 CREATE INDEX IF NOT EXISTS work_packages_project ON work_packages(project_id);
 ALTER TABLE contracts ADD COLUMN IF NOT EXISTS package_id INTEGER REFERENCES work_packages(id) ON DELETE SET NULL;
 ALTER TABLE doc_requests ADD COLUMN IF NOT EXISTS package_id INTEGER REFERENCES work_packages(id) ON DELETE SET NULL;
+-- ilk giriş karşılaması bir kez gösterilir
+ALTER TABLE users ADD COLUMN IF NOT EXISTS welcomed_at TIMESTAMPTZ;

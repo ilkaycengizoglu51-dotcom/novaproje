@@ -110,3 +110,9 @@ export async function markRead(cid: number) {
   const u = await getUser(); if (!u) return; const id = u.role === 'admin' ? cid : u.id;
   await q(`UPDATE messages SET read_at = now() WHERE client_id = $1 AND sender <> $2 AND read_at IS NULL AND created_at <= now()`, [id, u.role === 'admin' ? 'admin' : 'client']);
 }
+
+/* ---------- first-login welcome ---------- */
+export async function markWelcomed() {
+  const u = await getUser(); if (!u || u.role !== 'client') return;
+  await q('UPDATE users SET welcomed_at = now() WHERE id = $1 AND welcomed_at IS NULL', [u.id]);
+}
