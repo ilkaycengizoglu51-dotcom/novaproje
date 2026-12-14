@@ -204,3 +204,16 @@ ALTER TABLE contracts ADD COLUMN IF NOT EXISTS package_id INTEGER REFERENCES wor
 ALTER TABLE doc_requests ADD COLUMN IF NOT EXISTS package_id INTEGER REFERENCES work_packages(id) ON DELETE SET NULL;
 -- ilk giriş karşılaması bir kez gösterilir
 ALTER TABLE users ADD COLUMN IF NOT EXISTS welcomed_at TIMESTAMPTZ;
+-- siteden sesli arama (tarayıcıdan tarayıcıya, WebRTC); sinyal bilgisi burada tutulur
+CREATE TABLE IF NOT EXISTS calls (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  client_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'ringing' CHECK (status IN ('ringing','active','ended','missed','rejected','failed')),
+  offer TEXT NOT NULL,
+  answer TEXT,
+  answered_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  answered_at TIMESTAMPTZ,
+  ended_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS calls_status_idx ON calls (status, created_at);
